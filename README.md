@@ -47,3 +47,4 @@ This is a runnable MVP, not a fully audited commercial SaaS. Before taking real 
 
 ## Environment
 See `backend/.env.example` and `frontend/.env.example`.
+"# DYNAMIC-QR" 
