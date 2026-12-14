@@ -54,7 +54,7 @@ qrRouter.patch("/:id", async (req, res, next) => {
       if (typeof req.body.isActive !== "boolean") return res.status(400).json({ success: false, message: "Invalid active status." });
       updates.isActive = req.body.isActive;
     }
-    const item = await QR.findOneAndUpdate({ _id: req.params.id, ownerId: req.userId }, { $set: updates }, { new: true, runValidators: true });
+    const item = await QR.findOneAndUpdate({ _id: req.params.id, ownerId: req.userId }, { $set: updates },{ returnDocument: 'after', runValidators: true });
     if (!item) return res.status(404).json({ success: false, message: "QR not found." });
     res.json({ success: true, data: item });
   } catch (error) { next(error); }
